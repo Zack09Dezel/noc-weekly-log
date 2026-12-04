@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOC Internship Log • PT ION Network Bali</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        charcoal: '#121214',
+                        surface: '#18181B',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8A26',
+                            muted: 'rgba(212, 175, 55, 0.12)'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #F4F4F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 40%);
+        }
+
+        /* Custom subtle gold border & hover glow */
+        .gold-card {
+            background: linear-gradient(160deg, #141416 0%, #0E0E10 100%);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gold-card:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 12px 35px -10px rgba(212, 175, 55, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B89327 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #B89327 100%);
+            color: #0A0A0A;
+            transition: all 0.25s ease;
+        }
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/80 border-b border-gold/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-serif font-bold text-sm">
+                    IN
+                </div>
+                <span class="text-xs sm:text-sm font-medium tracking-widest uppercase text-zinc-300">
+                    NOC <span class="text-gold">Logbook</span>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openEditorModal()" class="gold-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    <span>Tambah Minggu</span>
+                </button>
+                <button onclick="openExportModal()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-gold/30 text-gold-light hover:bg-gold/10 transition flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span class="hidden sm:inline">Deploy / Export</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        
+        <!-- Hero Section -->
+        <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold-light font-mono text-[11px] sm:text-xs font-medium tracking-wider uppercase mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                PT ION NETWORK BALI • NOC INTERNSHIP JOURNAL
+            </div>
+            
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight mb-5 gold-gradient-text">
+                Weekly Operations & Engineering Log
+            </h1>
+            
+            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed font-light">
+                Dokumentasi perjalanan magang Network Operations Center (NOC), pemantauan infrastruktur jaringan, diagnosis gangguan client, dan manajemen inventaris perangkat (<span class="font-mono text-zinc-200 text-xs sm:text-sm">26 Agustus – Desember 2026</span>).
+            </p>
+        </header>
+
+        <!-- Stats Summary Bar -->
+        <section aria-label="Ringkasan Statistik Magang" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">
+            <div class="bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Total Minggu Tercatat</p>
+                <p id="stat-weeks" class="font-serif text-2xl sm:text-3xl font-semibold text-gold-light">12 Minggu</p>
+                <p class="font-mono text-[11px] text-zinc-500 mt-1">Sejak 26 Agu 2026</p>
+            </div>
+            <div class="bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Tools Utama</p>
+                <p class="font-serif text-lg sm:text-xl font-semibold text-zinc-100 mt-1">PRTG & MobaXterm</p>
+                <p class="font-mono text-[11px] text-zinc-500 mt-1">CLI SSH/Ping, OLT Sheet</p>
+            </div>
+            <div class="bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Fokus Operasional</p>
+                <p class="font-serif text-lg sm:text-xl font-semibold text-zinc-100 mt-1">Monitoring & Eskalasi</p>
+                <p class="text-xs text-zinc-500 mt-1">Koordinasi Lapangan & OLT</p>
+            </div>
+            <div class="bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
+                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Periode & Status</p>
+                <div class="flex items-center gap-2 mt-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <p class="font-serif text-lg sm:text-xl font-semibold text-gold">Aktif</p>
+                </div>
+                <p class="font-mono text-[11px] text-zinc-500 mt-1">26 Agu s/d Des 2026</p>
+            </div>
+        </section>
+
+        <!-- Filter Tabs & Search Bar -->
+        <section class="mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div id="filter-container" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+                <button data-filter="all" class="filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm transition whitespace-nowrap bg-gold text-obsidian font-semibold cursor-pointer">
+                    Semua
+                </button>
+                <button data-filter="completed" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition whitespace-nowrap bg-charcoal text-zinc-400 border border-zinc-800 hover:border-gold/40 hover:text-zinc-200 cursor-pointer">
+                    Selesai
+                </button>
+                <button data-filter="in-progress" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition whitespace-nowrap bg-charcoal text-zinc-400 border border-zinc-800 hover:border-gold/40 hover:text-zinc-200 cursor-pointer">
+                    Berjalan
+                </button>
+                <button data-filter="planned" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition whitespace-nowrap bg-charcoal text-zinc-400 border border-zinc-800 hover:border-gold/40 hover:text-zinc-200 cursor-pointer">
+                    Rencana (Nov–Des)
+                </button>
+            </div>
+
+            <div class="relative w-full md:w-72">
+                <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" id="search-input" placeholder="Cari topik, PRTG, OLT, CLI..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-charcoal border border-zinc-800 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-gold transition">
+            </div>
+        </section>
+
+        <!-- Weekly Cards Grid -->
+        <section id="weeks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Cards injected dynamically via JS -->
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 bg-obsidian py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>© 2026 NOC Internship Logbook • PT ION Network Bali</p>
+            <div class="flex items-center gap-4">
+                <button onclick="resetToDefaultData()" class="hover:text-gold transition cursor-pointer">Reset Data Awal</button>
+                <span>•</span>
+                <span>Ready for Vercel Static Deployment</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAIL VIEW MODAL -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-gold hover:border-gold/40 transition cursor-pointer">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-3">
+                <span id="modal-week-badge" class="px-3 py-1 rounded-full font-mono text-xs font-semibold bg-gold/15 text-gold border border-gold/30">
+                    Minggu 1
+                </span>
+                <span id="modal-date" class="font-mono text-xs text-zinc-400">26 Sep – 02 Okt 2026</span>
+            </div>
+
+            <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-zinc-100 mb-4 leading-snug">
+                Judul Minggu
+            </h2>
+
+            <p id="modal-summary" class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
+                Ringkasan lengkap...
+            </p>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold mb-3">Poin Aktivitas & Pencapaian</h3>
+                <ul id="modal-highlights" class="space-y-2.5 text-sm text-zinc-300">
+                    <!-- Highlights list -->
+                </ul>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold mb-2.5">Tools & Teknologi</h3>
+                <div id="modal-tools" class="flex flex-wrap gap-2">
+                    <!-- Tool badges -->
+                </div>
+            </div>
+
+            <div class="pt-5 border-t border-zinc-800 flex items-center justify-between gap-3">
+                <button id="modal-edit-btn" class="px-4 py-2 rounded-xl text-xs font-medium border border-gold/30 text-gold-light hover:bg-gold/10 transition cursor-pointer">
+                    Edit Minggu Ini
+                </button>
+                <button onclick="closeDetailModal()" class="gold-btn px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD / EDIT WEEK MODAL -->
+    <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeEditorModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-gold transition cursor-pointer">
+                ✕
+            </button>
+
+            <h2 id="editor-heading" class="font-serif text-2xl font-semibold text-gold-light mb-1">
+                Tambah / Edit Rangkuman Minggu
+            </h2>
+            <p class="text-xs text-zinc-400 mb-6">Simpan catatan baru atau perbarui slot bulan November & Desember 2026.</p>
+
+            <form id="week-form" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-300 mb-1.5">Nomor / Label Minggu</label>
+                        <input type="text" id="field-week" required placeholder="Contoh: Minggu 8" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 font-mono text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-300 mb-1.5">Rentang Tanggal</label>
+                        <input type="text" id="field-date" required placeholder="Contoh: 16 Nov – 20 Nov 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 font-mono text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Status Minggu</label>
+                    <select id="field-status" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                        <option value="completed">Selesai (Completed)</option>
+                        <option value="in-progress">Berjalan (In Progress)</option>
+                        <option value="planned">Terencana (Planned / To Be Added)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Judul Utama Minggu</label>
+                    <input type="text" id="field-title" placeholder="Kosongkan untuk 'To Be Added' atau isi judul..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Rangkuman Singkat</label>
+                    <textarea id="field-summary" rows="3" placeholder="Kosongkan untuk 'To Be Added' atau tulis ringkasan..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Poin Detail Aktivitas (Pisahkan dengan baris baru)</label>
+                    <textarea id="field-highlights" rows="3" placeholder="Kosongkan untuk 'N/A' atau isi poin aktivitas..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Tools Digunakan (Pisahkan dengan koma)</label>
+                    <input type="text" id="field-tools" placeholder="Kosongkan untuk 'N/A' atau isi tools (PRTG, MobaXterm)..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                </div>
+
+                <div class="pt-4 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeEditorModal()" class="px-4 py-2.5 rounded-xl text-xs font-medium border border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EXPORT / DEPLOY GUIDE MODAL -->
+    <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeExportModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-gold transition cursor-pointer">
+                ✕
+            </button>
+
+            <h2 class="font-serif text-2xl font-semibold text-gold-light mb-2">
+                Deploy ke Vercel & Backup Data
+            </h2>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
+                Blog ini dirancang dalam arsitektur <span class="text-zinc-200 font-medium">single-file static HTML</span>. Kamu bisa langsung meng-hostingnya gratis di Vercel dalam hitungan detik.
+            </p>
+
+            <div class="bg-obsidian border border-zinc-800 rounded-xl p-4 mb-5 space-y-2.5 text-xs text-zinc-300">
+                <p class="font-semibold text-gold">Cara Cepat Deploy ke Vercel:</p>
+                <ol class="list-decimal list-inside space-y-1.5 text-zinc-400">
+                    <li>Klik tombol <span class="text-zinc-200">Download Updated index.html</span> di bawah agar semua perubahan ter-embed di dalam file.</li>
+                    <li>Masukkan file <code class="font-mono text-gold-light bg-zinc-900 px-1.5 py-0.5 rounded">index.html</code> ke dalam satu folder.</li>
+                    <li>Buka <span class="text-zinc-200">vercel.com</span> (atau Netlify / GitHub Pages), drag-and-drop folder tersebut atau hubungkan via GitHub repository, lalu klik <span class="text-zinc-200">Deploy</span>.</li>
+                </ol>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <button onclick="downloadStandaloneHTML()" class="w-full sm:w-auto flex-1 gold-btn px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    Download Updated index.html
+                </button>
+                <button onclick="copyJSONData()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-medium border border-gold/30 text-gold-light hover:bg-gold/10 transition cursor-pointer">
+                    Copy JSON Log
+                </button>
+            </div>
+            <p id="export-feedback" class="text-xs text-emerald-400 mt-3 text-center hidden"></p>
+        </div>
+    </div>
+
+    <script>
+        // Default dataset accurately starting from August 26, 2026 through December 2026
+        const DEFAULT_WEEKS_DATA = [
+            {
+                id: 1,
+                weekLabel: "Minggu 1",
+                dateRange: "26 Agu – 28 Agu 2026",
+                status: "completed",
+                title: "Pengenalan Awal & Perancangan Star Topology",
+                summary: "Orientasi awal di PT ION Network Bali, pengenalan lingkungan tim teknis dan alur kerja divisi jaringan, serta perancangan dasar arsitektur jaringan Star Topology.",
+                highlights: [
+                    "Orientasi awal dan perkenalan lingkungan kerja bersama mentor serta tim di PT ION Network Bali.",
+                    "Pengenalan standar operasional divisi jaringan dan pemetaan kebutuhan perangkat dasar.",
+                    "Perancangan konsep dan struktur dasar arsitektur jaringan Star Topology.",
+                    "Diskusi awal pembagian alokasi IP dan interkoneksi antar-perangkat jaringan."
+                ],
+                tools: ["Star Topology", "Network Design", "IP Addressing"]
+            },
+            {
+                id: 2,
+                weekLabel: "Minggu 2",
+                dateRange: "31 Agu – 04 Sep 2026",
+                status: "completed",
+                title: "Implementasi Star Topology, Konfigurasi VLAN & Bandwidth",
+                summary: "Evaluasi interface dan efisiensi IP pada proyek Star Topology, backup konfigurasi dan dokumentasi, implementasi VLAN menggunakan dua router, pembatasan bandwidth, serta troubleshooting distribusi internet ke end devices.",
+                highlights: [
+                    "Evaluasi dan perbaikan rancangan Star Topology terkait efisiensi penggunaan interface serta alokasi IP.",
+                    "Penyelesaian dokumentasi proyek dan backup seluruh konfigurasi perangkat jaringan.",
+                    "Perancangan serta implementasi VLAN menggunakan dua router dengan uji coba hard/soft reset.",
+                    "Penerapan limitasi bandwidth dan troubleshooting konektivitas internet dari Router 1 ke Router 2 hingga end devices."
+                ],
+                tools: ["Star Topology", "VLAN", "Bandwidth Management", "Router CLI"]
+            },
+            {
+                id: 3,
+                weekLabel: "Minggu 3",
+                dateRange: "07 Sep – 11 Sep 2026",
+                status: "completed",
+                title: "Onboarding NOC, PRTG Monitoring & Akses CLI MobaXterm",
+                summary: "Masa onboarding ke divisi Network Operations Center (NOC), setup akun akses sistem dan VPN, pemahaman alur manajemen tiket insiden dan eskalasi, serta mulai memantau alert perangkat down via PRTG dan MobaXterm.",
+                highlights: [
+                    "Setup akun kerja, akses VPN, dan pengenalan dashboard PRTG Network Monitor serta indikator alert.",
+                    "Pemahaman alur manajemen tiket insiden, prosedur eskalasi, dan daily health check infrastruktur.",
+                    "Transisi ke pemantauan mandiri untuk mendeteksi perangkat client yang mengalami status down/unreachable.",
+                    "Verifikasi konektivitas dasar (ping, traceroute, SSH/Telnet) menggunakan MobaXterm dan rekap status harian."
+                ],
+                tools: ["PRTG Network Monitor", "MobaXterm", "VPN", "CLI Ping/Traceroute"]
+            },
+            {
+                id: 4,
+                weekLabel: "Minggu 4",
+                dateRange: "14 Sep – 18 Sep 2026",
+                status: "completed",
+                title: "Diagnosis Gangguan Link & Koordinasi Teknisi Lapangan",
+                summary: "Analisis pola alert down pada PRTG dan pengecekan log CLI via MobaXterm untuk mengidentifikasi akar kendala, berkomunikasi langsung dengan teknisi lapangan untuk verifikasi fisik di lokasi, serta menyusun rekap laporan mingguan.",
+                highlights: [
+                    "Analisis pola alert down pada dashboard PRTG untuk membedakan kendala daya lokal dan gangguan link fisik.",
+                    "Pengecekan log perangkat via CLI MobaXterm guna memastikan responsibilitas perangkat terkendala.",
+                    "Komunikasi dan eskalasi langsung dengan teknisi lapangan untuk konfirmasi kondisi kabel dan daya di lokasi.",
+                    "Penyusunan rekapitulasi mingguan perangkat yang sering mengalami gangguan beserta status penanganannya."
+                ],
+                tools: ["PRTG", "MobaXterm CLI", "Field Coordination", "Incident Log"]
+            },
+            {
+                id: 5,
+                weekLabel: "Minggu 5",
+                dateRange: "21 Sep – 25 Sep 2026",
+                status: "completed",
+                title: "Validasi Pemulihan Perangkat & Pemantauan Kestabilan",
+                summary: "Audit perangkat yang mengalami alert down pasca akhir pekan, pendiagnosisan penyebab kendala fisik bersama teknisi lapangan, serta verifikasi pemulihan (recovery verification) dengan memantau grafik latency dan uptime di PRTG.",
+                highlights: [
+                    "Audit dan pengujian konektivitas CLI pada perangkat yang terputus selama akhir pekan.",
+                    "Diagnosis kendala link (pemadaman listrik lokal, kabel drop terputus, atau perangkat terlepas) bersama teknisi.",
+                    "Verifikasi pemulihan (recovery verification) dengan memantau grafik kestabilan latency dan uptime di PRTG.",
+                    "Sinkronisasi catatan harian penanganan insiden dengan laporan pembaruan dari teknisi lapangan."
+                ],
+                tools: ["PRTG", "MobaXterm", "Latency Monitoring", "Field Escalation"]
+            },
+            {
+                id: 6,
+                weekLabel: "Minggu 6",
+                dateRange: "28 Sep – 02 Okt 2026",
+                status: "completed",
+                title: "Evaluasi Bulanan September & Pemantauan Awal Oktober",
+                summary: "Pemeriksaan status jaringan pasca akhir pekan, rekapitulasi laporan penanganan insiden sepanjang bulan September, serta transisi pemantauan awal bulan Oktober menggunakan PRTG dan MobaXterm untuk memastikan pemulihan link client.",
+                highlights: [
+                    "Pemeriksaan status perangkat pasca akhir pekan dan eskalasi titik gangguan ke teknisi lapangan.",
+                    "Penyusunan rekapitulasi penanganan insiden jaringan sepanjang bulan September untuk evaluasi NOC.",
+                    "Pemantauan real-time dashboard PRTG dan verifikasi SSH/Ping via MobaXterm di awal bulan Oktober.",
+                    "Validasi pemulihan perangkat setelah perbaikan fisik selesai dilakukan teknisi di lokasi."
+                ],
+                tools: ["PRTG Network Monitor", "MobaXterm", "Monthly Report", "Field Coordination"]
+            },
+            {
+                id: 7,
+                weekLabel: "Minggu 7",
+                dateRange: "05 Okt – 09 Okt 2026",
+                status: "completed",
+                title: "Analisis Perangkat Flapping & Diagnosis Kendala Fisik",
+                summary: "Audit daftar alert down pasca akhir pekan, pengecekan log CLI pada perangkat yang sering mengalami flapping, koordinasi penanganan kendala fisik (kabel drop putus/adaptor rusak) dengan teknisi lapangan, dan sinkronisasi status di PRTG.",
+                highlights: [
+                    "Audit daftar alert down yang terakumulasi selama akhir pekan dan pembagian prioritas ke teknisi lapangan.",
+                    "Pengecekan log perangkat via CLI MobaXterm untuk menelusuri penyebab perangkat sering flapping.",
+                    "Koordinasi langsung terkait kendala fisik di lokasi seperti kabel drop terputus dan adaptor rusak.",
+                    "Sinkronisasi seluruh hasil pembaruan perbaikan lapangan agar selaras dengan status di dashboard PRTG."
+                ],
+                tools: ["PRTG", "MobaXterm CLI Logs", "Fiber Diagnostics", "Field Escalation"]
+            },
+            {
+                id: 8,
+                weekLabel: "Minggu 8",
+                dateRange: "12 Okt – 16 Okt 2026",
+                status: "completed",
+                title: "Pembersihan OLT Non-Aktif & Update Spreadsheet Inventaris",
+                summary: "Pemantauan rutin ketersediaan perangkat client melalui PRTG dan MobaXterm, pembersihan serta penataan ulang unit OLT lama yang sudah mati bersama tim NOC, dan pembaruan awal spreadsheet inventaris jumlah OLT.",
+                highlights: [
+                    "Pemantauan rutin alert down pada PRTG dan follow-up progres perbaikan fisik bersama teknisi lapangan.",
+                    "Pembersihan serta penataan ulang unit-unit OLT (Optical Line Terminal) lama yang sudah mati/decommissioned.",
+                    "Pendataan fisik dan pembaruan spreadsheet inventaris perusahaan terkait jumlah serta status OLT.",
+                    "Verifikasi kestabilan konektivitas link utama menjelang libur akhir pekan."
+                ],
+                tools: ["PRTG", "MobaXterm", "OLT Hardware", "OLT Spreadsheet"]
+            },
+            {
+                id: 9,
+                weekLabel: "Minggu 9",
+                dateRange: "19 Okt – 23 Okt 2026",
+                status: "completed",
+                title: "Penataan Fisik Area OLT & Sinkronisasi Data Inventaris",
+                summary: "Audit alert pasca weekend dan diagnosis gangguan link via CLI MobaXterm, pembersihan lanjutan area fisik OLT serta perapian jalur kabel cadangan, dan rekonsiliasi data spreadsheet OLT aktif maupun non-aktif.",
+                highlights: [
+                    "Audit alert down pasca weekend dan diagnosis penyebab gangguan link melalui CLI MobaXterm.",
+                    "Pembersihan lanjutan sisa unit OLT lama yang non-aktif serta perapian pengkabelan cadangan.",
+                    "Rekonsiliasi dan sinkronisasi spreadsheet pemetaan jumlah OLT aktif dan non-aktif dengan sistem monitoring.",
+                    "Validasi ulang konektivitas perangkat client yang baru kembali online setelah penanganan lapangan."
+                ],
+                tools: ["PRTG", "MobaXterm CLI", "OLT Spreadsheet", "Hardware Maintenance"]
+            },
+            {
+                id: 10,
+                weekLabel: "Minggu 10",
+                dateRange: "26 Okt – 30 Okt 2026",
+                status: "completed",
+                title: "Pemantauan Kestabilan Latency & Validasi Data OLT",
+                summary: "Eskalasi insiden awal minggu, pemantauan grafik kestabilan latency pasca-perbaikan teknisi lapangan, validasi ulang spreadsheet jumlah OLT bersama tim NOC, dan penutupan rekapitulasi laporan bulanan Oktober.",
+                highlights: [
+                    "Pendataan perangkat client yang mengalami alert down pasca akhir pekan dan eskalasi ke teknisi lapangan.",
+                    "Pemantauan grafik kestabilan latency dan paket data pada perangkat yang baru pulih di PRTG.",
+                    "Validasi ulang akurasi data jumlah OLT pada spreadsheet inventaris bersama tim NOC.",
+                    "Penyusunan rekapitulasi laporan bulanan Oktober sebelum menutup aktivitas akhir bulan."
+                ],
+                tools: ["PRTG", "MobaXterm", "OLT Spreadsheet", "Monthly Report"]
+            },
+            {
+                id: 11,
+                weekLabel: "Minggu 11",
+                dateRange: "02 Nov – 06 Nov 2026",
+                status: "completed",
+                title: "Pemantauan Real-Time Awal November & Eskalasi Lapangan",
+                summary: "Audit alert pasca akhir pekan di awal November, pemantauan real-time ketersediaan jaringan via PRTG dan MobaXterm, follow-up hasil perbaikan fisik bersama teknisi lapangan, serta pembaruan berkala spreadsheet status OLT.",
+                highlights: [
+                    "Audit daftar alert down pasca akhir pekan dan pengujian respons CLI (ping/traceroute) via MobaXterm.",
+                    "Komunikasi dan follow-up intensif dengan teknisi lapangan terkait perbaikan fisik di lokasi client.",
+                    "Pembaruan dan sinkronisasi data spreadsheet status OLT agar sesuai dengan kondisi terkini di lapangan.",
+                    "Penutupan laporan rekapitulasi penanganan insiden mingguan NOC untuk mentor."
+                ],
+                tools: ["PRTG", "MobaXterm", "Field Coordination", "OLT Spreadsheet"]
+            },
+            {
+                id: 12,
+                weekLabel: "Minggu 12",
+                dateRange: "09 Nov – 13 Nov 2026",
+                status: "completed",
+                title: "Pemantauan Rutin Pertengahan November & Verifikasi Log CLI",
+                summary: "Audit alert pasca weekend, pengecekan log perangkat via CLI MobaXterm untuk verifikasi pemulihan (recovery) perangkat client, koordinasi perbaikan fisik dengan teknisi lapangan, serta pembaruan catatan inventaris OLT.",
+                highlights: [
+                    "Audit daftar alert down pasca akhir pekan pada dashboard PRTG Network Monitor.",
+                    "Pengecekan log perangkat via CLI MobaXterm untuk memastikan kestabilan koneksi pasca-perbaikan.",
+                    "Koordinasi langsung dengan teknisi lapangan dalam memantau progres penanganan gangguan fisik.",
+                    "Pembaruan catatan pada spreadsheet inventaris OLT dan dokumentasi laporan harian NOC."
+                ],
+                tools: ["PRTG", "MobaXterm CLI Logs", "OLT Spreadsheet", "Field Coordination"]
+            },
+            {
+                id: 13,
+                weekLabel: "Minggu 13",
+                dateRange: "16 Nov – 20 Nov 2026",
+                status: "completed",
+                title: "Audit Alert Pasca Akhir Pekan & Sinkronisasi Inventaris OLT",
+                summary: "Melakukan audit menyeluruh terhadap akum  ulasi alert down pasca akhir pekan menggunakan dashboard PRTG dan verifikasi CLI via MobaXterm. Aktif mengoordinasikan eskalasi penanganan fisik bersama teknisi lapangan, memverifikasi log perangkat saat proses recovery, serta memperbarui catatan pada spreadsheet inventaris OLT sebelum penutupan laporan mingguan.",
+                highlights: ["N/A"],
+                tools: ["PRTG Alert Audit", "MobaXterm CLI", "Koordinasi Teknisi", "Spreadsheet OLT"]
+            },
+            {
+                id: 14,
+                weekLabel: "Minggu 14",
+                dateRange: "23 Nov – 27 Nov 2026",
+                status: "completed",
+                title: "Audit Alert Pasca Akhir Pekan, Pendataan OLT Down Jangka Panjang & Verifikasi Link",
+                summary: "Melakukan audit akumulasi alert down pasca akhir pekan menggunakan dashboard PRTG dan verifikasi CLI via MobaXterm, serta mengoordinasikan eskalasi dan follow-up perbaikan fisik bersama teknisi lapangan. Turut menyinkronkan spreadsheet inventaris OLT, menyusun laporan pendataan beserta keterangan rinci untuk unit OLT yang sudah lama berstatus down, dan memvalidasi kestabilan latency perangkat yang baru pulih.",
+                highlights: ["N/A"],
+                tools: ["PRTG & MobaXterm", "Laporan OLT Down", "Koordinasi Teknisi", "Recovery Verification"]
+            },
+            {
+                id: 15,
+                weekLabel: "Minggu 15",
+                dateRange: "30 Nov – 04 Des 2026",
+                status: "completed",
+                title: "To Be Added",
+                summary: "Mengawali minggu dengan audit alert down pasca akhir pekan serta merampungkan rekapitulasi operasional dan status perangkat OLT sebagai penutup bulan November. Memasuki awal Desember, aktif menjalankan pemantauan ketersediaan jaringan client secara real-time via PRTG dan MobaXterm, melakukan follow-up perbaikan fisik bersama teknisi lapangan, memvalidasi pemulihan latency perangkat, serta memperbarui keterangan status pada spreadsheet OLT.",
+                highlights: ["N/A"],
+                tools: ["Rekap November", "Real-Time Monitoring", "Follow-Up Teknisi", "Recovery Verification"]
+            },
+            {
+                id: 16,
+                weekLabel: "Minggu 16",
+                dateRange: "07 Des – 11 Des 2026",
+                status: "in-progress",
+                title: "To Be Added",
+                summary: "To Be Added",
+                highlights: ["N/A"],
+                tools: ["N/A"]
+            },
+            {
+                id: 17,
+                weekLabel: "Minggu 17",
+                dateRange: "14 Des – 18 Des 2026",
+                status: "planned",
+                title: "To Be Added",
+                summary: "To Be Added",
+                highlights: ["N/A"],
+                tools: ["N/A"]
+            },
+            {
+                id: 18,
+                weekLabel: "Minggu 18",
+                dateRange: "21 Des – 31 Des 2026",
+                status: "planned",
+                title: "To Be Added",
+                summary: "To Be Added",
+                highlights: ["N/A"],
+                tools: ["N/A"]
+            }
+        ];
+
+        const STORAGE_KEY = 'ion_noc_weekly_logs_v4';
+        let weeksData = [];
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Initialize Data from localStorage or fallback to default
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    weeksData = JSON.parse(saved);
+                } catch (e) {
+                    weeksData = [...DEFAULT_WEEKS_DATA];
+                }
+            } else {
+                weeksData = [...DEFAULT_WEEKS_DATA];
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(weeksData));
+            updateStats();
+            renderWeeks();
+        }
+
+        function resetToDefaultData() {
+            localStorage.removeItem(STORAGE_KEY);
+            weeksData = [...DEFAULT_WEEKS_DATA];
+            updateStats();
+            renderWeeks();
+        }
+
+        function updateStats() {
+            const activeCount = weeksData.filter(w => w.status === 'completed' || w.status === 'in-progress').length;
+            const statEl = document.getElementById('stat-weeks');
+            if (statEl) {
+                statEl.textContent = `${activeCount} Minggu`;
+            }
+        }
+
+        // Render Cards Grid
+        function renderWeeks() {
+            const grid = document.getElementById('weeks-grid');
+            grid.innerHTML = '';
+
+            const filtered = weeksData.filter(item => {
+                const matchesFilter = currentFilter === 'all' || item.status === currentFilter;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = !q || 
+                    item.title.toLowerCase().includes(q) ||
+                    item.summary.toLowerCase().includes(q) ||
+                    item.weekLabel.toLowerCase().includes(q) ||
+                    item.dateRange.toLowerCase().includes(q) ||
+                    (item.tools || []).some(t => t.toLowerCase().includes(q)) ||
+                    (item.highlights || []).some(h => h.toLowerCase().includes(q));
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-charcoal border border-zinc-800 rounded-2xl">
+                        <p class="text-zinc-400 text-sm">Tidak ada rangkuman minggu yang cocok dengan filter atau pencarianmu.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const isPlanned = item.status === 'planned';
+                const isInProgress = item.status === 'in-progress';
+                const card = document.createElement('article');
+                card.className = `gold-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer relative overflow-hidden ${isPlanned ? 'border-dashed opacity-75' : ''}`;
+                card.onclick = () => openDetailModal(item.id);
+
+                let badgeClasses = 'bg-gold/15 text-gold border border-gold/30';
+                let statusTag = '';
+                if (isInProgress) {
+                    badgeClasses = 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+                    statusTag = `<span class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Berjalan</span>`;
+                } else if (isPlanned) {
+                    badgeClasses = 'bg-zinc-800/90 text-zinc-400 border border-zinc-700';
+                    statusTag = `<span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Rencana</span>`;
+                }
+
+                const displayTitle = isPlanned && (!item.title || item.title === 'To Be Added')
+                    ? `<span class="font-mono text-base text-zinc-500 italic">To Be Added</span>`
+                    : item.title;
+
+                const displaySummary = isPlanned && (!item.summary || item.summary === 'To Be Added')
+                    ? `<span class="font-mono text-xs text-zinc-600">To Be Added</span>`
+                    : item.summary;
+
+                const toolsList = (item.tools && item.tools.length > 0) ? item.tools : ['N/A'];
+                const toolsHtml = toolsList.slice(0, 3).map(t => 
+                    `<span class="px-2.5 py-1 rounded-md font-mono text-[10px] ${t === 'N/A' ? 'bg-zinc-900/50 text-zinc-600 border border-zinc-800/70' : 'bg-zinc-900/90 text-zinc-300 border border-zinc-800'}">${t}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full font-mono text-[11px] font-semibold tracking-wide ${badgeClasses}">
+                                    ${item.weekLabel}
+                                </span>
+                                ${statusTag}
+                            </div>
+                        </div>
+
+                        <p class="font-mono text-[11px] text-gold-light/80 mb-2.5">${item.dateRange}</p>
+
+                        <h2 class="font-serif text-xl font-semibold text-zinc-100 mb-3 leading-snug group-hover:text-gold transition">
+                            ${displayTitle}
+                        </h2>
+
+                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed line-clamp-3 mb-5">
+                            ${displaySummary}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${toolsHtml}
+                        </div>
+                        <span class="text-gold text-xs font-medium flex items-center gap-1 shrink-0">
+                            ${isPlanned ? 'Isi / Detail' : 'Detail'}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Tab & Search Handling
+        document.getElementById('filter-container').addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-tab');
+            if (!btn) return;
+
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('bg-gold', 'text-obsidian', 'font-semibold');
+                tab.classList.add('bg-charcoal', 'text-zinc-400', 'border', 'border-zinc-800');
+            });
+
+            btn.classList.remove('bg-charcoal', 'text-zinc-400', 'border', 'border-zinc-800');
+            btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
+
+            currentFilter = btn.dataset.filter;
+            renderWeeks();
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderWeeks();
+        });
+
+        // Detail Modal Functions
+        function openDetailModal(id) {
+            const item = weeksData.find(w => w.id === id);
+            if (!item) return;
+
+            const isPlanned = item.status === 'planned';
+            document.getElementById('modal-week-badge').textContent = item.weekLabel;
+            document.getElementById('modal-date').textContent = item.dateRange;
+            document.getElementById('modal-title').textContent = item.title || 'To Be Added';
+            document.getElementById('modal-summary').textContent = item.summary || 'To Be Added';
+
+            const highlightsList = (item.highlights && item.highlights.length > 0) ? item.highlights : ['N/A'];
+            const highlightsEl = document.getElementById('modal-highlights');
+            highlightsEl.innerHTML = highlightsList.map(h => `
+                <li class="flex items-start gap-2.5 ${h === 'N/A' ? 'font-mono text-xs text-zinc-500' : ''}">
+                    <span class="${h === 'N/A' ? 'text-zinc-600' : 'text-gold'} mt-0.5">✦</span>
+                    <span>${h}</span>
+                </li>
+            `).join('');
+
+            const toolsList = (item.tools && item.tools.length > 0) ? item.tools : ['N/A'];
+            const toolsEl = document.getElementById('modal-tools');
+            toolsEl.innerHTML = toolsList.map(t => `
+                <span class="px-3 py-1 rounded-lg font-mono text-xs ${t === 'N/A' ? 'bg-obsidian/60 border border-zinc-800 text-zinc-500' : 'bg-obsidian border border-gold/25 text-gold-light'}">${t}</span>
+            `).join('');
+
+            const editBtn = document.getElementById('modal-edit-btn');
+            editBtn.textContent = isPlanned ? 'Isi Rangkuman Minggu Ini' : 'Edit Minggu Ini';
+            editBtn.onclick = () => {
+                closeDetailModal();
+                openEditorModal(item.id);
+            };
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Editor Modal Functions
+        function openEditorModal(editId = null) {
+            const form = document.getElementById('week-form');
+            form.reset();
+            document.getElementById('edit-id').value = '';
+
+            if (editId) {
+                const item = weeksData.find(w => w.id === editId);
+                if (item) {
+                    const isPlaceholder = item.status === 'planned' && item.title === 'To Be Added';
+                    document.getElementById('editor-heading').textContent = `Edit ${item.weekLabel}`;
+                    document.getElementById('edit-id').value = item.id;
+                    document.getElementById('field-week').value = item.weekLabel;
+                    document.getElementById('field-date').value = item.dateRange;
+                    document.getElementById('field-status').value = item.status;
+                    document.getElementById('field-title').value = isPlaceholder ? '' : item.title;
+                    document.getElementById('field-summary').value = (isPlaceholder && item.summary === 'To Be Added') ? '' : item.summary;
+                    document.getElementById('field-highlights').value = (item.highlights || []).filter(h => h !== 'N/A').join('\n');
+                    document.getElementById('field-tools').value = (item.tools || []).filter(t => t !== 'N/A').join(', ');
+                }
+            } else {
+                document.getElementById('editor-heading').textContent = 'Tambah Rangkuman Minggu';
+            }
+
+            const modal = document.getElementById('editor-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditorModal() {
+            const modal = document.getElementById('editor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('week-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const statusVal = document.getElementById('field-status').value;
+            const rawTitle = document.getElementById('field-title').value.trim();
+            const rawSummary = document.getElementById('field-summary').value.trim();
+            const parsedHighlights = document.getElementById('field-highlights').value
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+            const parsedTools = document.getElementById('field-tools').value
+                .split(',')
+                .map(t => t.trim())
+                .filter(Boolean);
+
+            const newEntry = {
+                id: editId ? Number(editId) : Date.now(),
+                weekLabel: document.getElementById('field-week').value.trim(),
+                dateRange: document.getElementById('field-date').value.trim(),
+                status: statusVal,
+                title: rawTitle || 'To Be Added',
+                summary: rawSummary || 'To Be Added',
+                highlights: parsedHighlights.length > 0 ? parsedHighlights : ['N/A'],
+                tools: parsedTools.length > 0 ? parsedTools : ['N/A']
+            };
+
+            if (editId) {
+                const idx = weeksData.findIndex(w => w.id === Number(editId));
+                if (idx !== -1) weeksData[idx] = newEntry;
+            } else {
+                const plannedIdx = weeksData.findIndex(w => w.status === 'planned');
+                if (plannedIdx !== -1 && newEntry.status !== 'planned') {
+                    weeksData.splice(plannedIdx, 0, newEntry);
+                } else {
+                    weeksData.push(newEntry);
+                }
+            }
+
+            saveData();
+            closeEditorModal();
+        });
+
+        // Export & Deploy Modal Functions
+        function openExportModal() {
+            document.getElementById('export-feedback').classList.add('hidden');
+            const modal = document.getElementById('export-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExportModal() {
+            const modal = document.getElementById('export-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadStandaloneHTML() {
+            // Bake current weeksData directly into a fresh standalone HTML file so Vercel deploys reflect latest edits
+            const currentDocHTML = document.documentElement.outerHTML;
+            const serializedData = JSON.stringify(weeksData, null, 4);
+            const updatedHTML = '<!DOCTYPE html>\n' + currentDocHTML.replace(
+                /const DEFAULT_WEEKS_DATA = \[[\s\S]*?\];/,
+                `const DEFAULT_WEEKS_DATA = ${serializedData};`
+            );
+
+            const blob = new Blob([updatedHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const fb = document.getElementById('export-feedback');
+            fb.textContent = 'File index.html terbaru berhasil diunduh! Siap di-upload ke Vercel.';
+            fb.classList.remove('hidden');
+        }
+
+        function copyJSONData() {
+            const textarea = document.createElement('textarea');
+            textarea.value = JSON.stringify(weeksData, null, 2);
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const fb = document.getElementById('export-feedback');
+            fb.textContent = 'Data JSON berhasil disalin ke clipboard!';
+            fb.classList.remove('hidden');
+        }
+
+        // Close modals on backdrop click
+        ['detail-modal', 'editor-modal', 'export-modal'].forEach(modalId => {
+            document.getElementById(modalId).addEventListener('click', (e) => {
+                if (e.target.id === modalId) {
+                    e.target.classList.add('hidden');
+                    e.target.classList.remove('flex');
+                }
+            });
+        });
+
+        // Boot
+        loadData();
+        updateStats();
+        renderWeeks();
+    </script>
+</body>
+</html>

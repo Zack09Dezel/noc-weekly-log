@@ -3,38 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOC Internship Log • PT ION Network Bali</title>
-    <meta name="description" content="Dokumentasi mingguan kegiatan magang Network Operations Center (NOC) di PT ION Network Bali (26 Agustus – 31 Desember 2026).">
-    <meta name="theme-color" content="#0A0A0A">
+    <title>NOC Engineering Changelog • PT ION Network Bali</title>
+    <meta name="description" content="Chronological engineering logbook of Network Operations Center (NOC) internship at PT ION Network Bali (Aug 26 – Dec 31, 2026).">
+    <meta name="theme-color" content="#09090B">
 
-    <!-- Open Graph Meta Tags untuk Link Preview (WhatsApp / LinkedIn) -->
-    <meta property="og:title" content="NOC Internship Log • PT ION Network Bali">
-    <meta property="og:description" content="Weekly Operations & Engineering Log — Pemantauan Infrastruktur Jaringan, Diagnosis Gangguan Client & Manajemen Inventaris OLT (Aug – Dec 2026).">
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="NOC Engineering Changelog • PT ION Network Bali">
+    <meta property="og:description" content="Weekly Operations & Infrastructure Changelog — Network Monitoring, CLI Diagnostics & OLT Inventory Management (Aug – Dec 2026).">
     <meta property="og:type" content="website">
 
     <!-- Custom Gold Monogram Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4AF37' font-family='Georgia, serif' font-weight='bold' font-size='26'%3EIN%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4AF37' font-family='Georgia, serif' font-weight='bold' font-size='26'%3EIN%3C/text%3E%3C/svg%3E">
 
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#0A0A0A',
-                        charcoal: '#121214',
-                        surface: '#18181B',
+                        obsidian: '#09090B',
+                        charcoal: '#111114',
+                        surface: '#16161A',
                         gold: {
                             DEFAULT: '#D4AF37',
                             light: '#F3E5AB',
-                            dark: '#AA8A26',
+                            dark: '#9E7E1E',
                             muted: 'rgba(212, 175, 55, 0.12)'
                         }
                     },
@@ -47,42 +48,53 @@
             }
         }
     </script>
+
     <style>
         body {
-            background-color: #0A0A0A;
+            background-color: #09090B;
             color: #F4F4F5;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-image: 
-                radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 40%);
+            background-image:
+                radial-gradient(ellipse 75% 42% at 50% -6%, rgba(212, 175, 55, 0.11) 0%, rgba(212, 175, 55, 0.02) 48%, transparent 75%),
+                radial-gradient(circle at 85% 25%, rgba(212, 175, 55, 0.03) 0%, transparent 45%);
         }
 
-        /* Custom subtle gold border & hover glow */
-        .gold-card {
-            background: linear-gradient(160deg, #141416 0%, #0E0E10 100%);
-            border: 1px solid rgba(212, 175, 55, 0.18);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Linear / Raycast Dark Glass Panel */
+        .glass-entry {
+            background: linear-gradient(180deg, rgba(22, 22, 26, 0.72) 0%, rgba(14, 14, 17, 0.85) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
         }
-        .gold-card:hover {
-            border-color: rgba(212, 175, 55, 0.55);
-            box-shadow: 0 12px 35px -10px rgba(212, 175, 55, 0.12);
-            transform: translateY(-3px);
+
+        .glass-entry:hover {
+            border-color: rgba(212, 175, 55, 0.32);
+            box-shadow:
+                inset 0 1px 0 0 rgba(243, 229, 171, 0.12),
+                0 18px 40px -15px rgba(0, 0, 0, 0.75),
+                0 0 28px -10px rgba(212, 175, 55, 0.12);
         }
 
         .gold-gradient-text {
-            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B89327 100%);
+            background: linear-gradient(135deg, #FAF0CA 0%, #D4AF37 52%, #A6821E 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .gold-btn {
-            background: linear-gradient(135deg, #D4AF37 0%, #B89327 100%);
-            color: #0A0A0A;
-            transition: all 0.25s ease;
+            background: linear-gradient(135deg, #D4AF37 0%, #B59024 100%);
+            color: #09090B;
+            transition: all 0.22s ease;
         }
+
         .gold-btn:hover {
             background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.28);
+        }
+
+        /* Subtle top spotlight beam */
+        .spotlight-beam {
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.45) 50%, transparent 100%);
         }
 
         /* Custom Scrollbar */
@@ -91,7 +103,7 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0A0A0A;
+            background: #09090B;
         }
         ::-webkit-scrollbar-thumb {
             background: #27272A;
@@ -108,7 +120,7 @@
                 background-image: none !important;
                 color: #111827 !important;
             }
-            nav, #controls-bar, .no-print, #detail-modal, #editor-modal, #export-modal {
+            nav, #controls-bar, #admin-banner, .no-print, #editor-modal, #export-modal {
                 display: none !important;
             }
             .gold-gradient-text {
@@ -116,16 +128,19 @@
                 -webkit-text-fill-color: #111827 !important;
                 color: #111827 !important;
             }
-            .gold-card, .stat-card {
+            .glass-entry {
                 background: #FFFFFF !important;
                 border: 1px solid #D1D5DB !important;
                 box-shadow: none !important;
-                transform: none !important;
                 break-inside: avoid;
                 page-break-inside: avoid;
                 opacity: 1 !important;
             }
-            h1, h2, h3, p, span {
+            .timeline-row {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            h1, h2, h3, p, span, li {
                 color: #111827 !important;
             }
             footer {
@@ -137,34 +152,37 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-gold selection:text-obsidian">
 
-    <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-gold/15">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-serif font-bold text-sm">
+    <!-- Ultra-thin Top Gold Hairline -->
+    <div class="h-[1px] w-full spotlight-beam"></div>
+
+    <!-- Sticky Glass Header -->
+    <nav class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian/80 border-b border-white/[0.07]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-7 h-7 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-serif font-bold text-xs group-hover:border-gold transition">
                     IN
                 </div>
-                <span class="text-xs sm:text-sm font-medium tracking-widest uppercase text-zinc-200">
-                    NOC <span class="text-gold">Logbook</span>
+                <span class="font-mono text-xs tracking-wider uppercase text-zinc-200">
+                    NOC <span class="text-gold">Changelog</span>
                 </span>
-            </div>
+            </a>
 
-            <!-- Public Minimalist Header Info (Visible to visitors) -->
-            <div id="public-nav-info" class="flex items-center gap-3">
-                <span class="hidden md:inline-flex items-center gap-2 text-xs text-zinc-400">
-                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-                    PT ION Network Bali • NOC Division
+            <!-- Public Minimalist Metadata -->
+            <div id="public-nav-info" class="flex items-center gap-2.5">
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-zinc-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    PT ION Network Bali
                 </span>
-                <span class="px-3 py-1 rounded-full bg-charcoal border border-zinc-800 font-mono text-[11px] text-zinc-300">
-                    Aug 26 – Dec 31, 2026
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
+                    Aug – Dec 2026
                 </span>
             </div>
 
             <!-- Secret Admin Controls (Hidden by default; unlocked via ?admin=ion2026 or Ctrl+Shift+E) -->
-            <div id="admin-nav-controls" class="hidden items-center gap-2 sm:gap-2.5">
-                <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+            <div id="admin-nav-controls" class="hidden items-center gap-2">
+                <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] uppercase tracking-wider text-emerald-400">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Admin Mode
+                    Admin
                 </span>
                 <button onclick="openEditorModal()" class="gold-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
@@ -172,193 +190,130 @@
                 </button>
                 <button onclick="openExportModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-gold/30 text-gold-light hover:bg-gold/10 transition flex items-center gap-1.5 cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                    <span class="hidden sm:inline">Deploy / Export</span>
+                    <span class="hidden sm:inline">Export index.html</span>
                 </button>
-                <button onclick="toggleAdminMode(false)" title="Keluar dari Admin Mode" class="px-2.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-zinc-200 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">
-                    Exit
+                <button onclick="resetToDefaultData()" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-amber-300 border border-white/[0.08] hover:border-amber-400/30 transition cursor-pointer">
+                    Reset Data
+                </button>
+                <button onclick="toggleAdminMode(false)" class="px-2.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-zinc-100 border border-white/[0.08] hover:border-white/20 transition cursor-pointer">
+                    Exit Admin
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Main Container -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-        
-        <!-- Hero Section -->
-        <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold-light font-mono text-[11px] sm:text-xs font-medium tracking-wider uppercase mb-6">
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20">
+
+        <!-- Minimalist Hero Header -->
+        <header class="max-w-3xl mb-10 sm:mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/25 text-gold-light font-mono text-[11px] tracking-wider uppercase mb-5">
                 <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
-                PT ION NETWORK BALI • NOC INTERNSHIP JOURNAL
+                PT ION NETWORK BALI • NOC INTERNSHIP CHANGELOG
             </div>
-            
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-tight leading-[1.15] mb-5 gold-gradient-text">
-                Weekly Operations & Engineering Log
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.15] mb-4 gold-gradient-text">
+                Weekly Operations &amp; Engineering Log
             </h1>
-            
-            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed font-light max-w-2xl mx-auto">
-                Dokumentasi perjalanan magang Network Operations Center (NOC), pemantauan infrastruktur jaringan, diagnosis gangguan client, dan manajemen inventaris perangkat (<span class="font-mono text-zinc-200 text-xs sm:text-sm">26 Agustus – 31 Desember 2026</span>).
+
+            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed font-light mb-6">
+                Arsip kronologis aktivitas teknis Network Operations Center (NOC)—mulai dari perancangan topologi, pemantauan real-time PRTG, diagnostik CLI MobaXterm, hingga audit inventaris OLT (<span class="font-mono text-zinc-200 text-xs sm:text-sm">26 Agu – 31 Des 2026</span>).
             </p>
+
+            <!-- Compact Progress Pill & Order Toggle -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-charcoal border border-white/[0.08]">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    <span id="progress-pill-text" class="font-mono text-xs text-zinc-200">16 / 18 Weeks · 89%</span>
+                    <div class="w-16 h-1 bg-zinc-800 rounded-full overflow-hidden">
+                        <div id="progress-pill-bar" class="h-full bg-gradient-to-r from-gold-dark to-gold-light rounded-full transition-all duration-500" style="width: 89%;"></div>
+                    </div>
+                </div>
+
+                <button id="sort-toggle-btn" onclick="toggleSortOrder()" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] font-mono text-[11px] text-zinc-400 hover:text-gold-light transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+                    <span id="sort-label">Urutan: Terbaru (v1.18 → v1.01)</span>
+                </button>
+            </div>
         </header>
 
-        <!-- Stats Summary Bar & Progress -->
-        <section aria-label="Ringkasan Statistik Magang" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10">
-            <div class="stat-card bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
-                <div>
-                    <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Progres Periode</p>
-                    <p id="stat-weeks" class="font-serif text-2xl sm:text-3xl font-semibold text-gold-light">15 / 18 Minggu</p>
-                </div>
-                <div class="mt-3">
-                    <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                        <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-gold-dark to-gold-light rounded-full transition-all duration-500" style="width: 83%;"></div>
-                    </div>
-                    <p id="stat-progress-label" class="font-mono text-[10px] text-zinc-500 mt-1.5">83% Selesai • Sejak 26 Agu 2026</p>
-                </div>
-            </div>
-            <div class="stat-card bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Tools Utama</p>
-                <p class="font-serif text-lg sm:text-xl font-semibold text-zinc-100 mt-1">PRTG & MobaXterm</p>
-                <p class="font-mono text-[11px] text-zinc-500 mt-1">CLI SSH/Ping, OLT Sheet</p>
-            </div>
-            <div class="stat-card bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Fokus Operasional</p>
-                <p class="font-serif text-lg sm:text-xl font-semibold text-zinc-100 mt-1">Monitoring & Eskalasi</p>
-                <p class="text-xs text-zinc-500 mt-1">Koordinasi Lapangan & OLT</p>
-            </div>
-            <div class="stat-card bg-charcoal border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
-                <p class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Status Magang</p>
-                <div class="flex items-center gap-2 mt-1">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <p class="font-serif text-lg sm:text-xl font-semibold text-gold">Aktif</p>
-                </div>
-                <p class="font-mono text-[11px] text-zinc-500 mt-1">26 Agu s/d 31 Des 2026</p>
-            </div>
-        </section>
-
-        <!-- Cohesive Single-Row Filter & Search Control Bar -->
-        <section id="controls-bar" class="mb-8 bg-charcoal/70 border border-zinc-800/90 rounded-2xl p-2 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2">
-            <div id="filter-container" class="flex items-center gap-1.5 overflow-x-auto">
-                <button data-filter="all" class="filter-tab active px-3.5 py-2 rounded-xl text-xs transition whitespace-nowrap bg-gold text-obsidian font-semibold cursor-pointer">
-                    Semua
+        <!-- Single-Row Filter & Search Bar -->
+        <section id="controls-bar" class="mb-12 bg-charcoal/80 backdrop-blur-md border border-white/[0.08] rounded-2xl p-2 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2">
+            <div id="filter-container" class="flex items-center gap-1 overflow-x-auto">
+                <button data-filter="all" class="filter-tab active px-3.5 py-1.5 rounded-xl text-xs transition whitespace-nowrap bg-gold text-obsidian font-semibold cursor-pointer">
+                    Semua (18)
                 </button>
-                <button data-filter="completed" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 cursor-pointer">
+                <button data-filter="completed" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs font-medium transition whitespace-nowrap text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04] cursor-pointer">
                     Selesai
                 </button>
-                <button data-filter="in-progress" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 cursor-pointer">
+                <button data-filter="in-progress" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs font-medium transition whitespace-nowrap text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04] cursor-pointer">
                     Berjalan
                 </button>
-                <button data-filter="planned" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-medium transition whitespace-nowrap text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 cursor-pointer">
+                <button data-filter="planned" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs font-medium transition whitespace-nowrap text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04] cursor-pointer">
                     Rencana (Des)
                 </button>
             </div>
 
-            <div class="relative w-full md:w-72">
-                <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-                <input type="text" id="search-input" placeholder="Cari topik, PRTG, OLT, CLI..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-obsidian/90 border border-zinc-800/90 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-gold transition">
+            <div class="flex items-center gap-2">
+                <!-- Quick Version Jump Select -->
+                <select id="version-jump-select" aria-label="Lompat ke minggu" class="px-3 py-1.5 rounded-xl bg-obsidian border border-white/[0.08] font-mono text-xs text-zinc-300 focus:outline-none focus:border-gold cursor-pointer">
+                    <option value="">Jump to week...</option>
+                </select>
+
+                <!-- Search Input -->
+                <div class="relative flex-1 md:w-64">
+                    <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Cari PRTG, OLT, VLAN, CLI..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-obsidian border border-white/[0.08] text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-gold transition">
+                </div>
             </div>
         </section>
 
-        <!-- Weekly Cards Grid -->
-        <section id="weeks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            <!-- Cards injected dynamically via JS -->
+        <!-- Chronological Changelog Stream -->
+        <section id="changelog-stream" aria-label="Chronological Weekly Changelog" class="space-y-10 sm:space-y-12">
+            <!-- Timeline rows injected dynamically via JS -->
         </section>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-zinc-900 bg-obsidian py-8 mt-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-            <p>© 2026 NOC Internship Logbook • PT ION Network Bali</p>
-            <div class="flex items-center gap-4">
-                <button id="footer-reset-btn" onclick="resetToDefaultData()" class="hidden hover:text-gold transition cursor-pointer">Reset Data Awal</button>
-                <span id="footer-sep" class="hidden">•</span>
-                <span>Computer Science • Undiksha</span>
-            </div>
+    <!-- Minimal Footer -->
+    <footer class="border-t border-white/[0.06] bg-obsidian py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+            <p>© 2026 Gerrad Sakti Ekatana Sitohang • PT ION Network Bali</p>
+            <p class="font-mono text-[11px] text-zinc-600">NOC Division • Internship Engineering Log</p>
         </div>
     </footer>
 
-    <!-- DETAIL VIEW MODAL -->
-    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeDetailModal()" aria-label="Tutup modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-gold hover:border-gold/40 transition cursor-pointer">
-                ✕
-            </button>
-
-            <div class="flex items-center gap-2.5 mb-3">
-                <span id="modal-week-badge" class="px-3 py-1 rounded-full font-mono text-xs font-semibold bg-gold/15 text-gold border border-gold/30">
-                    Minggu 1
-                </span>
-                <span id="modal-date" class="font-mono text-xs text-zinc-400">26 Agu – 28 Agu 2026</span>
-            </div>
-
-            <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-zinc-100 mb-4 leading-snug">
-                Judul Minggu
-            </h2>
-
-            <p id="modal-summary" class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
-                Ringkasan lengkap...
-            </p>
-
-            <div class="mb-6">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold mb-3">Poin Aktivitas & Pencapaian</h3>
-                <ul id="modal-highlights" class="space-y-2.5 text-sm text-zinc-300">
-                    <!-- Highlights list -->
-                </ul>
-            </div>
-
-            <div class="mb-6">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold mb-2.5">Tools & Teknologi</h3>
-                <div id="modal-tools" class="flex flex-wrap gap-2">
-                    <!-- Tool badges -->
-                </div>
-            </div>
-
-            <div class="pt-5 border-t border-zinc-800 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                    <button id="modal-edit-btn" class="hidden px-4 py-2 rounded-xl text-xs font-medium border border-gold/30 text-gold-light hover:bg-gold/10 transition cursor-pointer">
-                        Edit Minggu Ini
-                    </button>
-                    <button id="modal-delete-btn" class="hidden px-3.5 py-2 rounded-xl text-xs font-medium border border-red-500/30 text-red-400 hover:bg-red-500/10 transition cursor-pointer">
-                        Hapus
-                    </button>
-                </div>
-                <button onclick="closeDetailModal()" class="gold-btn px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer ml-auto">
-                    Tutup
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ADD / EDIT WEEK MODAL -->
+    <!-- ADD / EDIT WEEK MODAL (ADMIN ONLY) -->
     <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeEditorModal()" aria-label="Tutup editor" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-gold transition cursor-pointer">
+            <button onclick="closeEditorModal()" aria-label="Tutup editor" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-gold transition cursor-pointer">
                 ✕
             </button>
 
             <h2 id="editor-heading" class="font-serif text-2xl font-semibold text-gold-light mb-1">
-                Tambah / Edit Rangkuman Minggu
+                Edit Changelog Entry
             </h2>
-            <p class="text-xs text-zinc-400 mb-6">Simpan catatan baru atau perbarui slot bulan Desember 2026.</p>
+            <p class="text-xs text-zinc-400 mb-6">Perbarui detail aktivitas mingguan atau isi slot bulan Desember 2026.</p>
 
             <form id="week-form" class="space-y-4">
                 <input type="hidden" id="edit-id">
-                
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-zinc-300 mb-1.5">Nomor / Label Minggu</label>
-                        <input type="text" id="field-week" required placeholder="Contoh: Minggu 16" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 font-mono text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                        <input type="text" id="field-week" required placeholder="Contoh: Minggu 16" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 font-mono text-sm text-zinc-100 focus:outline-none focus:border-gold">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-zinc-300 mb-1.5">Rentang Tanggal</label>
-                        <input type="text" id="field-date" required placeholder="Contoh: 07 Des – 11 Des 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 font-mono text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                        <input type="text" id="field-date" required placeholder="Contoh: 07 Des – 11 Des 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 font-mono text-sm text-zinc-100 focus:outline-none focus:border-gold">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-medium text-zinc-300 mb-1.5">Status Minggu</label>
-                    <select id="field-status" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                    <select id="field-status" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-zinc-100 focus:outline-none focus:border-gold">
                         <option value="completed">Selesai (Completed)</option>
                         <option value="in-progress">Berjalan (In Progress)</option>
                         <option value="planned">Terencana (Planned / To Be Added)</option>
@@ -367,40 +322,45 @@
 
                 <div>
                     <label class="block text-xs font-medium text-zinc-300 mb-1.5">Judul Utama Minggu</label>
-                    <input type="text" id="field-title" placeholder="Kosongkan untuk 'To Be Added' atau isi judul..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                    <input type="text" id="field-title" placeholder="Kosongkan untuk 'To Be Added' atau isi judul..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-zinc-100 focus:outline-none focus:border-gold">
                 </div>
 
                 <div>
                     <label class="block text-xs font-medium text-zinc-300 mb-1.5">Rangkuman Singkat</label>
-                    <textarea id="field-summary" rows="3" placeholder="Kosongkan untuk 'To Be Added' atau tulis ringkasan..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold"></textarea>
+                    <textarea id="field-summary" rows="3" placeholder="Kosongkan untuk 'To Be Added' atau tulis ringkasan..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-zinc-100 focus:outline-none focus:border-gold"></textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-medium text-zinc-300 mb-1.5">Poin Detail Aktivitas (Pisahkan dengan baris baru)</label>
-                    <textarea id="field-highlights" rows="3" placeholder="Kosongkan untuk 'N/A' atau isi poin aktivitas..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold"></textarea>
+                    <textarea id="field-highlights" rows="4" placeholder="Tulis satu poin aktivitas per baris..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-zinc-100 focus:outline-none focus:border-gold"></textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-medium text-zinc-300 mb-1.5">Tools Digunakan (Pisahkan dengan koma)</label>
-                    <input type="text" id="field-tools" placeholder="Kosongkan untuk 'N/A' atau isi tools (PRTG, MobaXterm)..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-sm text-zinc-100 focus:outline-none focus:border-gold">
+                    <input type="text" id="field-tools" placeholder="PRTG, MobaXterm, OLT Spreadsheet..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-zinc-100 focus:outline-none focus:border-gold">
                 </div>
 
-                <div class="pt-4 flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeEditorModal()" class="px-4 py-2.5 rounded-xl text-xs font-medium border border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
-                        Batal
+                <div class="pt-4 flex items-center justify-between gap-3">
+                    <button type="button" id="editor-delete-btn" class="hidden px-3.5 py-2 rounded-xl text-xs font-medium border border-red-500/30 text-red-400 hover:bg-red-500/10 transition cursor-pointer">
+                        Hapus Minggu
                     </button>
-                    <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
-                        Simpan Perubahan
-                    </button>
+                    <div class="flex items-center gap-3 ml-auto">
+                        <button type="button" onclick="closeEditorModal()" class="px-4 py-2 rounded-xl text-xs font-medium border border-white/10 text-zinc-400 hover:text-zinc-200 cursor-pointer">
+                            Batal
+                        </button>
+                        <button type="submit" class="gold-btn px-5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+                            Simpan Perubahan
+                        </button>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- EXPORT / DEPLOY GUIDE MODAL -->
+    <!-- EXPORT / DEPLOY GUIDE MODAL (ADMIN ONLY) -->
     <div id="export-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="bg-charcoal border border-gold/30 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeExportModal()" aria-label="Tutup export" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-gold transition cursor-pointer">
+            <button onclick="closeExportModal()" aria-label="Tutup export" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-gold transition cursor-pointer">
                 ✕
             </button>
 
@@ -408,15 +368,15 @@
                 Export Snapshot untuk GitHub / Vercel
             </h2>
             <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
-                File <code class="font-mono text-gold-light">index.html</code> yang diunduh otomatis menyematkan seluruh pembaruan mingguan kamu dan mengunci tampilan publik dalam mode read-only.
+                File <code class="font-mono text-gold-light">index.html</code> yang diunduh menyematkan seluruh pembaruan terbaru dan otomatis mengunci tampilan publik dalam mode read-only.
             </p>
 
-            <div class="bg-obsidian border border-zinc-800 rounded-xl p-4 mb-5 space-y-2 text-xs text-zinc-300">
-                <p class="font-semibold text-gold">Alur Update via VS Code & Vercel:</p>
+            <div class="bg-obsidian border border-white/[0.08] rounded-xl p-4 mb-5 space-y-2 text-xs text-zinc-300">
+                <p class="font-semibold text-gold">Langkah Deploy Ulang via VS Code:</p>
                 <ol class="list-decimal list-inside space-y-1.5 text-zinc-400">
                     <li>Klik <span class="text-zinc-200">Download Updated index.html</span> lalu timpa file di folder lokal VS Code kamu.</li>
-                    <li>Buka tab <span class="text-zinc-200">Source Control</span> di VS Code → isi pesan commit → klik <span class="text-zinc-200">Commit</span> & <span class="text-zinc-200">Sync Changes</span>.</li>
-                    <li>Vercel akan otomatis memperbarui web live kamu dalam beberapa detik.</li>
+                    <li>Buka <span class="text-zinc-200">Source Control</span> di VS Code → isi pesan commit → klik <span class="text-zinc-200">Commit</span> &amp; <span class="text-zinc-200">Sync Changes</span>.</li>
+                    <li>Vercel akan memperbarui situs live secara otomatis dalam hitungan detik.</li>
                 </ol>
             </div>
 
@@ -437,7 +397,7 @@
         // Secret Admin Key (?admin=ion2026 atau shortcut Ctrl + Shift + E)
         const ADMIN_PASSKEY = 'ion2026';
 
-        // Default dataset accurately starting from August 26, 2026 through December 2026
+        // Complete dataset: Weeks 1 to 18 (Aug 26 – Dec 31, 2026)
         const DEFAULT_WEEKS_DATA = [
             {
                 id: 1,
@@ -626,7 +586,12 @@
                 status: "completed",
                 title: "Audit Alert Pasca Akhir Pekan & Sinkronisasi Inventaris OLT",
                 summary: "Melakukan audit menyeluruh terhadap akumulasi alert down pasca akhir pekan menggunakan dashboard PRTG dan verifikasi CLI via MobaXterm. Aktif mengoordinasikan eskalasi penanganan fisik bersama teknisi lapangan, memverifikasi log perangkat saat proses recovery, serta memperbarui catatan pada spreadsheet inventaris OLT sebelum penutupan laporan mingguan.",
-                highlights: ["N/A"],
+                highlights: [
+                    "Audit daftar alert down yang terakumulasi pasca akhir pekan pada dashboard PRTG Network Monitor.",
+                    "Verifikasi konektivitas dan pemeriksaan log perangkat melalui CLI MobaXterm untuk menelusuri penyebab gangguan.",
+                    "Koordinasi eskalasi penanganan fisik di lokasi bersama teknisi lapangan dan pemantauan progres recovery.",
+                    "Pembaruan catatan pada spreadsheet inventaris OLT serta penyusunan rekap laporan mingguan NOC."
+                ],
                 tools: ["PRTG Alert Audit", "MobaXterm CLI", "Koordinasi Teknisi", "Spreadsheet OLT"]
             },
             {
@@ -636,7 +601,12 @@
                 status: "completed",
                 title: "Audit Alert Pasca Akhir Pekan, Pendataan OLT Down Jangka Panjang & Verifikasi Link",
                 summary: "Melakukan audit akumulasi alert down pasca akhir pekan menggunakan dashboard PRTG dan verifikasi CLI via MobaXterm, serta mengoordinasikan eskalasi dan follow-up perbaikan fisik bersama teknisi lapangan. Turut menyinkronkan spreadsheet inventaris OLT, menyusun laporan pendataan beserta keterangan rinci untuk unit OLT yang sudah lama berstatus down, dan memvalidasi kestabilan latency perangkat yang baru pulih.",
-                highlights: ["N/A"],
+                highlights: [
+                    "Audit akumulasi alert down pasca akhir pekan menggunakan PRTG dan pengujian respons CLI via MobaXterm.",
+                    "Eskalasi dan follow-up perbaikan gangguan fisik di lokasi client bersama tim teknisi lapangan.",
+                    "Pendataan khusus dan penyusunan keterangan rinci untuk unit-unit OLT yang telah lama berstatus down.",
+                    "Validasi kestabilan grafik latency pada perangkat yang baru pulih dan sinkronisasi spreadsheet OLT."
+                ],
                 tools: ["PRTG & MobaXterm", "Laporan OLT Down", "Koordinasi Teknisi", "Recovery Verification"]
             },
             {
@@ -646,18 +616,28 @@
                 status: "completed",
                 title: "Rekapitulasi Akhir November & Pemantauan Real-Time Awal Desember",
                 summary: "Mengawali minggu dengan audit alert down pasca akhir pekan serta merampungkan rekapitulasi operasional dan status perangkat OLT sebagai penutup bulan November. Memasuki awal Desember, aktif menjalankan pemantauan ketersediaan jaringan client secara real-time via PRTG dan MobaXterm, melakukan follow-up perbaikan fisik bersama teknisi lapangan, memvalidasi pemulihan latency perangkat, serta memperbarui keterangan status pada spreadsheet OLT.",
-                highlights: ["N/A"],
-                tools: ["Rekap November", "Real-Time Monitoring", "Follow-Up Teknisi", "Recovery Verification"]
+                highlights: [
+                    "Audit daftar alert down pasca akhir pekan serta penyelesaian rekapitulasi operasional dan status OLT penutup bulan November.",
+                    "Pemantauan ketersediaan jaringan client secara real-time melalui dashboard PRTG dan verifikasi CLI via MobaXterm di awal Desember.",
+                    "Koordinasi dan follow-up perbaikan fisik bersama teknisi lapangan untuk titik gangguan yang terdeteksi.",
+                    "Validasi kestabilan latency perangkat pasca-pemulihan dan pembaruan keterangan pada spreadsheet inventaris OLT."
+                ],
+                tools: ["Rekap November", "PRTG & MobaXterm", "Follow-Up Teknisi", "Spreadsheet OLT"]
             },
             {
                 id: 16,
                 weekLabel: "Minggu 16",
                 dateRange: "07 Des – 11 Des 2026",
                 status: "in-progress",
-                title: "To Be Added",
-                summary: "To Be Added",
-                highlights: ["N/A"],
-                tools: ["N/A"]
+                title: "Audit Alert Awal Pekan Desember, Eskalasi Lapangan & Pembaruan Status OLT",
+                summary: "Memulai pekan kedua Desember dengan audit menyeluruh terhadap akumulasi alert down pasca akhir pekan pada dashboard PRTG serta pengujian respons CLI via MobaXterm. Dilanjutkan dengan eskalasi dan follow-up perbaikan fisik bersama teknisi lapangan, verifikasi log perangkat yang kembali online, serta pembaruan catatan pada spreadsheet inventaris OLT hingga Selasa, 8 Desember 2026.",
+                highlights: [
+                    "Senin, 7 Des 2026: Audit daftar alert down pasca akhir pekan pada dashboard PRTG dan verifikasi respons konektivitas (ping/traceroute/SSH) via CLI MobaXterm.",
+                    "Senin, 7 Des 2026: Eskalasi dan komunikasi prioritas titik gangguan fisik kepada teknisi lapangan untuk penanganan di lokasi client.",
+                    "Selasa, 8 Des 2026: Pemantauan real-time ketersediaan jaringan client serta follow-up progres perbaikan fisik bersama teknisi lapangan.",
+                    "Selasa, 8 Des 2026: Verifikasi log pemulihan (recovery) perangkat yang kembali online dan sinkronisasi catatan terbaru pada spreadsheet inventaris OLT."
+                ],
+                tools: ["PRTG Network Monitor", "MobaXterm CLI", "Field Escalation", "Spreadsheet OLT"]
             },
             {
                 id: 17,
@@ -681,19 +661,25 @@
             }
         ];
 
-        const STORAGE_KEY = 'ion_noc_weekly_logs_v5';
+        const STORAGE_KEY = 'ion_noc_changelog_logs_v2';
         const ADMIN_SESSION_KEY = 'ion_noc_admin_unlocked';
         let weeksData = [];
         let currentFilter = 'all';
         let searchQuery = '';
+        let sortDescending = true;
         let isAdminMode = false;
 
-        // Check URL (?admin=ion2026) or sessionStorage for Secret Admin Mode
+        // Format week number into changelog version tag (e.g., id 15 -> v1.15)
+        function formatVersionTag(id, indexFallback) {
+            const num = Number(id) || (indexFallback + 1);
+            return `v1.${String(num).padStart(2, '0')}`;
+        }
+
+        // Detect Secret Admin Mode (?admin=ion2026 or sessionStorage)
         function detectAdminMode() {
             const params = new URLSearchParams(window.location.search);
             if (params.get('admin') === ADMIN_PASSKEY) {
                 sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-                // Bersihkan parameter rahasia dari address bar agar tetap rapi
                 window.history.replaceState({}, document.title, window.location.pathname);
                 return true;
             }
@@ -708,44 +694,36 @@
                 sessionStorage.removeItem(ADMIN_SESSION_KEY);
             }
             applyAdminUIState();
-            renderWeeks();
+            renderChangelog();
         }
 
         function applyAdminUIState() {
             const publicNav = document.getElementById('public-nav-info');
             const adminNav = document.getElementById('admin-nav-controls');
-            const footerReset = document.getElementById('footer-reset-btn');
-            const footerSep = document.getElementById('footer-sep');
 
             if (isAdminMode) {
                 publicNav.classList.add('hidden');
                 adminNav.classList.remove('hidden');
                 adminNav.classList.add('flex');
-                footerReset.classList.remove('hidden');
-                footerSep.classList.remove('hidden');
             } else {
                 publicNav.classList.remove('hidden');
                 adminNav.classList.add('hidden');
                 adminNav.classList.remove('flex');
-                footerReset.classList.add('hidden');
-                footerSep.classList.add('hidden');
             }
         }
 
-        // Keyboard shortcut: Ctrl + Shift + E (atau Cmd + Shift + E) untuk toggle Admin Mode
+        // Keyboard shortcut Ctrl + Shift + E to toggle Admin Mode
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
                 e.preventDefault();
                 toggleAdminMode(!isAdminMode);
             }
             if (e.key === 'Escape') {
-                closeDetailModal();
                 closeEditorModal();
                 closeExportModal();
             }
         });
 
-        // Initialize Data from localStorage or fallback to embedded DEFAULT_WEEKS_DATA
         function loadData() {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) {
@@ -761,40 +739,76 @@
 
         function saveData() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(weeksData));
-            updateStats();
-            renderWeeks();
+            updateProgress();
+            populateJumpSelect();
+            renderChangelog();
         }
 
         function resetToDefaultData() {
             localStorage.removeItem(STORAGE_KEY);
             weeksData = [...DEFAULT_WEEKS_DATA];
-            updateStats();
-            renderWeeks();
+            updateProgress();
+            populateJumpSelect();
+            renderChangelog();
         }
 
-        function updateStats() {
-            const totalWeeks = weeksData.length;
-            const completedCount = weeksData.filter(w => w.status === 'completed').length;
-            const pct = totalWeeks > 0 ? Math.round((completedCount / totalWeeks) * 100) : 0;
+        function updateProgress() {
+            const total = weeksData.length;
+            const recorded = weeksData.filter(w => w.status === 'completed' || w.status === 'in-progress').length;
+            const pct = total > 0 ? Math.round((recorded / total) * 100) : 0;
 
-            const statEl = document.getElementById('stat-weeks');
-            const barEl = document.getElementById('stat-progress-bar');
-            const labelEl = document.getElementById('stat-progress-label');
+            const textEl = document.getElementById('progress-pill-text');
+            const barEl = document.getElementById('progress-pill-bar');
+            const allFilterBtn = document.querySelector('[data-filter="all"]');
 
-            if (statEl) statEl.textContent = `${completedCount} / ${totalWeeks} Minggu`;
+            if (textEl) textEl.textContent = `${recorded} / ${total} Weeks · ${pct}%`;
             if (barEl) barEl.style.width = `${pct}%`;
-            if (labelEl) labelEl.textContent = `${pct}% Selesai • Sejak 26 Agu 2026`;
+            if (allFilterBtn) allFilterBtn.textContent = `Semua (${total})`;
         }
 
-        // Render Cards Grid
-        function renderWeeks() {
-            const grid = document.getElementById('weeks-grid');
-            grid.innerHTML = '';
+        function populateJumpSelect() {
+            const select = document.getElementById('version-jump-select');
+            if (!select) return;
+            const ordered = sortDescending ? [...weeksData].reverse() : [...weeksData];
+            select.innerHTML = `<option value="">Jump to week...</option>` + ordered.map((item, idx) => {
+                const ver = formatVersionTag(item.id, idx);
+                return `<option value="entry-${item.id}">${ver} · ${item.weekLabel}</option>`;
+            }).join('');
+        }
 
-            const filtered = weeksData.filter(item => {
+        document.getElementById('version-jump-select').addEventListener('change', (e) => {
+            const targetId = e.target.value;
+            if (!targetId) return;
+            const el = document.getElementById(targetId);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            e.target.value = '';
+        });
+
+        function toggleSortOrder() {
+            sortDescending = !sortDescending;
+            const label = document.getElementById('sort-label');
+            if (label) {
+                label.textContent = sortDescending
+                    ? 'Urutan: Terbaru (v1.18 → v1.01)'
+                    : 'Urutan: Kronologis (v1.01 → v1.18)';
+            }
+            populateJumpSelect();
+            renderChangelog();
+        }
+
+        // Render 2-Column Asymmetric Changelog Timeline
+        function renderChangelog() {
+            const stream = document.getElementById('changelog-stream');
+            stream.innerHTML = '';
+
+            const ordered = sortDescending ? [...weeksData].reverse() : [...weeksData];
+
+            const filtered = ordered.filter(item => {
                 const matchesFilter = currentFilter === 'all' || item.status === currentFilter;
                 const q = searchQuery.toLowerCase();
-                const matchesSearch = !q || 
+                const matchesSearch = !q ||
                     item.title.toLowerCase().includes(q) ||
                     item.summary.toLowerCase().includes(q) ||
                     item.weekLabel.toLowerCase().includes(q) ||
@@ -805,171 +819,145 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-16 bg-charcoal border border-zinc-800 rounded-2xl">
-                        <p class="text-zinc-400 text-sm">Tidak ada rangkuman minggu yang cocok dengan filter atau pencarian.</p>
+                stream.innerHTML = `
+                    <div class="glass-entry rounded-2xl p-12 text-center">
+                        <p class="text-zinc-400 text-sm">Tidak ada entri changelog yang cocok dengan filter atau kata kunci pencarian.</p>
                     </div>
                 `;
                 return;
             }
 
-            filtered.forEach(item => {
+            filtered.forEach((item, idx) => {
+                const isLast = idx === filtered.length - 1;
                 const isPlanned = item.status === 'planned';
                 const isInProgress = item.status === 'in-progress';
+                const versionTag = formatVersionTag(item.id, idx);
+
                 const isPlaceholderTitle = !item.title || item.title === 'To Be Added';
                 const isPlaceholderSummary = !item.summary || item.summary === 'To Be Added';
 
-                const card = document.createElement('article');
-                card.className = `gold-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer relative overflow-hidden ${isPlanned ? 'border-dashed opacity-75' : ''}`;
-                card.onclick = () => openDetailModal(item.id);
+                // Status dot & badge styling
+                let dotClasses = 'bg-gold shadow-[0_0_12px_rgba(212,175,55,0.65)]';
+                let badgeClasses = 'bg-gold/10 text-gold border border-gold/30';
+                let statusLabel = 'Completed';
+                let statusTextClass = 'text-zinc-500';
 
-                let badgeClasses = 'bg-gold/15 text-gold border border-gold/30';
-                let statusTag = '';
                 if (isInProgress) {
-                    badgeClasses = 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
-                    statusTag = `<span class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Berjalan</span>`;
+                    dotClasses = 'bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.75)] animate-pulse';
+                    badgeClasses = 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/35';
+                    statusLabel = 'In Progress';
+                    statusTextClass = 'text-emerald-400';
                 } else if (isPlanned) {
-                    badgeClasses = 'bg-zinc-800/90 text-zinc-400 border border-zinc-700';
-                    statusTag = `<span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Rencana</span>`;
+                    dotClasses = 'bg-zinc-700 border border-zinc-600';
+                    badgeClasses = 'bg-white/[0.03] text-zinc-400 border border-white/[0.08]';
+                    statusLabel = 'Scheduled';
+                    statusTextClass = 'text-zinc-600';
                 }
 
-                const displayTitle = isPlaceholderTitle
-                    ? `<span class="font-mono text-base text-zinc-500 italic">To Be Added</span>`
-                    : item.title;
-
-                const displaySummary = isPlaceholderSummary
-                    ? `<span class="font-mono text-xs text-zinc-600">To Be Added</span>`
-                    : item.summary;
-
-                const toolsList = (item.tools && item.tools.length > 0) ? item.tools : ['N/A'];
-                const toolsHtml = toolsList.slice(0, 3).map(t => 
-                    `<span class="px-2.5 py-1 rounded-md font-mono text-[10px] ${t === 'N/A' ? 'bg-zinc-900/50 text-zinc-600 border border-zinc-800/70' : 'bg-zinc-900/90 text-zinc-300 border border-zinc-800'}">${t}</span>`
-                ).join('');
-
-                const quickEditBtn = isAdminMode
-                    ? `<button onclick="event.stopPropagation(); openEditorModal(${item.id})" class="px-2.5 py-1 rounded-md font-mono text-[10px] bg-gold/15 text-gold border border-gold/30 hover:bg-gold/25 transition cursor-pointer">Edit</button>`
+                // Highlights list
+                const validHighlights = (item.highlights || []).filter(h => h && h !== 'N/A');
+                const highlightsHTML = validHighlights.length > 0
+                    ? `<ul class="space-y-2.5 mt-5 pt-5 border-t border-white/[0.06]">
+                        ${validHighlights.map(h => `
+                            <li class="flex items-start gap-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                <span class="text-gold text-xs mt-1 shrink-0">✦</span>
+                                <span>${h}</span>
+                            </li>
+                        `).join('')}
+                       </ul>`
                     : '';
 
-                const actionLabel = isAdminMode && isPlanned ? 'Isi / Detail' : 'Detail';
+                // Tool pills
+                const validTools = (item.tools || []).filter(t => t && t !== 'N/A');
+                const toolsHTML = validTools.length > 0
+                    ? `<div class="flex flex-wrap items-center gap-1.5 mt-6 pt-4 border-t border-white/[0.06]">
+                        ${validTools.map(t => `
+                            <span class="px-2.5 py-1 rounded-md font-mono text-[11px] bg-obsidian/90 text-gold-light/90 border border-white/[0.08]">${t}</span>
+                        `).join('')}
+                       </div>`
+                    : '';
 
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="px-3 py-1 rounded-full font-mono text-[11px] font-semibold tracking-wide ${badgeClasses}">
-                                    ${item.weekLabel}
-                                </span>
-                                ${statusTag}
+                // Admin Edit trigger
+                const adminEditBtn = isAdminMode
+                    ? `<button onclick="openEditorModal(${item.id})" class="px-3 py-1 rounded-lg font-mono text-[11px] bg-gold/15 text-gold border border-gold/30 hover:bg-gold/25 transition cursor-pointer shrink-0">
+                        ${isPlanned || isInProgress ? 'Isi Log' : 'Edit'}
+                       </button>`
+                    : '';
+
+                const row = document.createElement('article');
+                row.id = `entry-${item.id}`;
+                row.className = `timeline-row scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 relative ${isPlanned ? 'opacity-70' : ''}`;
+
+                row.innerHTML = `
+                    <!-- Left Sticky Metadata Column (~28% / 4 cols) -->
+                    <div class="lg:col-span-4 relative">
+                        <div class="lg:sticky lg:top-24 flex items-start gap-3.5">
+                            <!-- Vertical Timeline Rail & Node -->
+                            <div class="flex flex-col items-center pt-1.5 shrink-0">
+                                <span class="w-2.5 h-2.5 rounded-full ${dotClasses}"></span>
+                                ${!isLast ? '<div class="hidden lg:block w-[1px] h-36 bg-gradient-to-b from-gold/30 via-white/[0.08] to-transparent mt-2"></div>' : ''}
                             </div>
-                            ${quickEditBtn}
+
+                            <!-- Version Tag, Date & Status -->
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold tracking-tight ${badgeClasses}">
+                                        ${versionTag} · ${item.weekLabel.toUpperCase()}
+                                    </span>
+                                    <span class="font-mono text-[10px] uppercase tracking-wider ${statusTextClass}">
+                                        ${statusLabel}
+                                    </span>
+                                </div>
+                                <p class="font-mono text-xs text-zinc-400">${item.dateRange}</p>
+                            </div>
                         </div>
-
-                        <p class="font-mono text-[11px] text-gold-light/80 mb-2.5">${item.dateRange}</p>
-
-                        <h2 class="font-serif text-xl font-semibold text-zinc-100 mb-3 leading-snug group-hover:text-gold transition">
-                            ${displayTitle}
-                        </h2>
-
-                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed line-clamp-3 mb-5">
-                            ${displaySummary}
-                        </p>
                     </div>
 
-                    <div class="pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-2">
-                        <div class="flex flex-wrap gap-1.5">
-                            ${toolsHtml}
+                    <!-- Right Full Editorial Content Column (~72% / 8 cols) -->
+                    <div class="lg:col-span-8">
+                        <div class="glass-entry rounded-2xl p-6 sm:p-7 ${isPlanned ? 'border-dashed' : ''}">
+                            <div class="flex items-start justify-between gap-4 mb-3">
+                                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-zinc-100 leading-snug">
+                                    ${isPlaceholderTitle ? '<span class="font-mono text-base sm:text-lg text-zinc-500 italic font-normal">To Be Added</span>' : item.title}
+                                </h2>
+                                ${adminEditBtn}
+                            </div>
+
+                            <p class="text-zinc-300/90 text-sm sm:text-[15px] leading-relaxed font-light">
+                                ${isPlaceholderSummary ? '<span class="font-mono text-xs text-zinc-600">Dokumentasi mingguan akan diperbarui setelah periode berjalan selesai.</span>' : item.summary}
+                            </p>
+
+                            ${highlightsHTML}
+                            ${toolsHTML}
                         </div>
-                        <span class="text-gold text-xs font-medium flex items-center gap-1 shrink-0">
-                            ${actionLabel}
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </span>
                     </div>
                 `;
 
-                grid.appendChild(card);
+                stream.appendChild(row);
             });
         }
 
-        // Filter Tab & Search Handling
+        // Filter & Search Event Listeners
         document.getElementById('filter-container').addEventListener('click', (e) => {
             const btn = e.target.closest('.filter-tab');
             if (!btn) return;
 
             document.querySelectorAll('.filter-tab').forEach(tab => {
                 tab.classList.remove('bg-gold', 'text-obsidian', 'font-semibold');
-                tab.classList.add('text-zinc-400', 'hover:text-zinc-200', 'hover:bg-zinc-800/60');
+                tab.classList.add('text-zinc-400', 'hover:text-zinc-200', 'hover:bg-white/[0.04]');
             });
 
-            btn.classList.remove('text-zinc-400', 'hover:text-zinc-200', 'hover:bg-zinc-800/60');
+            btn.classList.remove('text-zinc-400', 'hover:text-zinc-200', 'hover:bg-white/[0.04]');
             btn.classList.add('bg-gold', 'text-obsidian', 'font-semibold');
 
             currentFilter = btn.dataset.filter;
-            renderWeeks();
+            renderChangelog();
         });
 
         document.getElementById('search-input').addEventListener('input', (e) => {
             searchQuery = e.target.value;
-            renderWeeks();
+            renderChangelog();
         });
-
-        // Detail Modal Functions
-        function openDetailModal(id) {
-            const item = weeksData.find(w => w.id === id);
-            if (!item) return;
-
-            const isPlanned = item.status === 'planned';
-            document.getElementById('modal-week-badge').textContent = item.weekLabel;
-            document.getElementById('modal-date').textContent = item.dateRange;
-            document.getElementById('modal-title').textContent = item.title || 'To Be Added';
-            document.getElementById('modal-summary').textContent = item.summary || 'To Be Added';
-
-            const highlightsList = (item.highlights && item.highlights.length > 0) ? item.highlights : ['N/A'];
-            const highlightsEl = document.getElementById('modal-highlights');
-            highlightsEl.innerHTML = highlightsList.map(h => `
-                <li class="flex items-start gap-2.5 ${h === 'N/A' ? 'font-mono text-xs text-zinc-500' : ''}">
-                    <span class="${h === 'N/A' ? 'text-zinc-600' : 'text-gold'} mt-0.5">✦</span>
-                    <span>${h}</span>
-                </li>
-            `).join('');
-
-            const toolsList = (item.tools && item.tools.length > 0) ? item.tools : ['N/A'];
-            const toolsEl = document.getElementById('modal-tools');
-            toolsEl.innerHTML = toolsList.map(t => `
-                <span class="px-3 py-1 rounded-lg font-mono text-xs ${t === 'N/A' ? 'bg-obsidian/60 border border-zinc-800 text-zinc-500' : 'bg-obsidian border border-gold/25 text-gold-light'}">${t}</span>
-            `).join('');
-
-            const editBtn = document.getElementById('modal-edit-btn');
-            const deleteBtn = document.getElementById('modal-delete-btn');
-
-            if (isAdminMode) {
-                editBtn.classList.remove('hidden');
-                editBtn.textContent = isPlanned ? 'Isi Rangkuman Minggu Ini' : 'Edit Minggu Ini';
-                editBtn.onclick = () => {
-                    closeDetailModal();
-                    openEditorModal(item.id);
-                };
-
-                deleteBtn.classList.remove('hidden');
-                deleteBtn.onclick = () => {
-                    weeksData = weeksData.filter(w => w.id !== item.id);
-                    saveData();
-                    closeDetailModal();
-                };
-            } else {
-                editBtn.classList.add('hidden');
-                deleteBtn.classList.add('hidden');
-            }
-
-            const modal = document.getElementById('detail-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeDetailModal() {
-            const modal = document.getElementById('detail-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
 
         // Editor Modal Functions (Admin Only)
         function openEditorModal(editId = null) {
@@ -977,6 +965,8 @@
             const form = document.getElementById('week-form');
             form.reset();
             document.getElementById('edit-id').value = '';
+            const deleteBtn = document.getElementById('editor-delete-btn');
+            deleteBtn.classList.add('hidden');
 
             if (editId) {
                 const item = weeksData.find(w => w.id === editId);
@@ -991,9 +981,18 @@
                     document.getElementById('field-summary').value = item.summary === 'To Be Added' ? '' : item.summary;
                     document.getElementById('field-highlights').value = (item.highlights || []).filter(h => h !== 'N/A').join('\n');
                     document.getElementById('field-tools').value = (item.tools || []).filter(t => t !== 'N/A').join(', ');
+
+                    deleteBtn.classList.remove('hidden');
+                    deleteBtn.onclick = () => {
+                        weeksData = weeksData.filter(w => w.id !== item.id);
+                        saveData();
+                        closeEditorModal();
+                    };
                 }
             } else {
-                document.getElementById('editor-heading').textContent = 'Tambah Rangkuman Minggu';
+                const nextNum = weeksData.length + 1;
+                document.getElementById('editor-heading').textContent = `Tambah Minggu ${nextNum}`;
+                document.getElementById('field-week').value = `Minggu ${nextNum}`;
             }
 
             const modal = document.getElementById('editor-modal');
@@ -1024,8 +1023,10 @@
                 .map(t => t.trim())
                 .filter(Boolean);
 
+            const nextId = editId ? Number(editId) : (weeksData.reduce((max, w) => Math.max(max, Number(w.id) || 0), 0) + 1);
+
             const newEntry = {
-                id: editId ? Number(editId) : Date.now(),
+                id: nextId,
                 weekLabel: document.getElementById('field-week').value.trim(),
                 dateRange: document.getElementById('field-date').value.trim(),
                 status: statusVal,
@@ -1039,12 +1040,7 @@
                 const idx = weeksData.findIndex(w => w.id === Number(editId));
                 if (idx !== -1) weeksData[idx] = newEntry;
             } else {
-                const plannedIdx = weeksData.findIndex(w => w.status === 'planned');
-                if (plannedIdx !== -1 && newEntry.status !== 'planned') {
-                    weeksData.splice(plannedIdx, 0, newEntry);
-                } else {
-                    weeksData.push(newEntry);
-                }
+                weeksData.push(newEntry);
             }
 
             saveData();
@@ -1067,15 +1063,13 @@
         }
 
         function downloadStandaloneHTML() {
-            // Pastikan snapshot yang diunduh selalu dalam kondisi publik (Admin Mode tertutup)
             const wasAdmin = isAdminMode;
             if (wasAdmin) {
                 isAdminMode = false;
                 applyAdminUIState();
-                renderWeeks();
+                renderChangelog();
             }
 
-            closeDetailModal();
             closeEditorModal();
             closeExportModal();
 
@@ -1086,11 +1080,10 @@
                 `const DEFAULT_WEEKS_DATA = ${serializedData};`
             );
 
-            // Kembalikan state Admin Mode di sesi browser aktif
             if (wasAdmin) {
                 isAdminMode = true;
                 applyAdminUIState();
-                renderWeeks();
+                renderChangelog();
             }
 
             const blob = new Blob([updatedHTML], { type: 'text/html' });
@@ -1122,8 +1115,8 @@
             fb.classList.remove('hidden');
         }
 
-        // Close modals on backdrop click
-        ['detail-modal', 'editor-modal', 'export-modal'].forEach(modalId => {
+        // Backdrop click close
+        ['editor-modal', 'export-modal'].forEach(modalId => {
             document.getElementById(modalId).addEventListener('click', (e) => {
                 if (e.target.id === modalId) {
                     e.target.classList.add('hidden');
@@ -1136,8 +1129,9 @@
         isAdminMode = detectAdminMode();
         applyAdminUIState();
         loadData();
-        updateStats();
-        renderWeeks();
+        updateProgress();
+        populateJumpSelect();
+        renderChangelog();
     </script>
 </body>
 </html>

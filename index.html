@@ -628,16 +628,16 @@
                 id: 16,
                 weekLabel: "Minggu 16",
                 dateRange: "07 Des – 11 Des 2026",
-                status: "in-progress",
-                title: "Audit Alert Awal Pekan Desember, Eskalasi Lapangan & Pembaruan Status OLT",
-                summary: "Memulai pekan kedua Desember dengan audit menyeluruh terhadap akumulasi alert down pasca akhir pekan pada dashboard PRTG serta pengujian respons CLI via MobaXterm. Dilanjutkan dengan eskalasi dan follow-up perbaikan fisik bersama teknisi lapangan, verifikasi log perangkat yang kembali online, serta pembaruan catatan pada spreadsheet inventaris OLT hingga Selasa, 8 Desember 2026.",
+                status: "completed",
+                title: "Audit Alert Pasca Akhir Pekan, Analisis Perangkat Flapping & Penutupan Laporan Mingguan",
+                summary: "Melakukan audit menyeluruh terhadap daftar perangkat client yang mengalami alert down pasca akhir pekan menggunakan dashboard PRTG dan verifikasi CLI via MobaXterm. Aktif menelusuri perangkat yang mengalami flapping, mengoordinasikan eskalasi penanganan fisik bersama teknisi lapangan, memverifikasi kestabilan latency saat recovery, serta menyinkronkan spreadsheet inventaris OLT sebelum menutup rekapitulasi mingguan.",
                 highlights: [
-                    "Senin, 7 Des 2026: Audit daftar alert down pasca akhir pekan pada dashboard PRTG dan verifikasi respons konektivitas (ping/traceroute/SSH) via CLI MobaXterm.",
-                    "Senin, 7 Des 2026: Eskalasi dan komunikasi prioritas titik gangguan fisik kepada teknisi lapangan untuk penanganan di lokasi client.",
-                    "Selasa, 8 Des 2026: Pemantauan real-time ketersediaan jaringan client serta follow-up progres perbaikan fisik bersama teknisi lapangan.",
-                    "Selasa, 8 Des 2026: Verifikasi log pemulihan (recovery) perangkat yang kembali online dan sinkronisasi catatan terbaru pada spreadsheet inventaris OLT."
+                    "Audit daftar perangkat client yang mengalami alert down pasca akhir pekan melalui PRTG dan pengujian ping/traceroute via MobaXterm.",
+                    "Analisis log CLI untuk menelusuri perangkat flapping dan koordinasi eskalasi penanganan fisik bersama teknisi lapangan.",
+                    "Verifikasi pemulihan (recovery verification) dengan memantau grafik kestabilan latency dan uptime tanpa packet loss.",
+                    "Sinkronisasi keterangan status perangkat aktif/down pada spreadsheet inventaris OLT dan penutupan laporan mingguan NOC."
                 ],
-                tools: ["PRTG Network Monitor", "MobaXterm CLI", "Field Escalation", "Spreadsheet OLT"]
+                tools: ["PRTG Network Monitor", "MobaXterm CLI", "Field Escalation", "OLT Spreadsheet"]
             },
             {
                 id: 17,
@@ -661,7 +661,7 @@
             }
         ];
 
-        const STORAGE_KEY = 'ion_noc_changelog_logs_v2';
+        const STORAGE_KEY = 'ion_noc_changelog_logs_v3';
         const ADMIN_SESSION_KEY = 'ion_noc_admin_unlocked';
         let weeksData = [];
         let currentFilter = 'all';
